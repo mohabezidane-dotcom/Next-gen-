@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حدود الذكاء الاصطناعي</title>
+  <meta name="description" content="مشروع بحثي تفاعلي حول تقنيات الذكاء الاصطناعي وحدود قدراتها">
+  <style>
+    :root {
+      --ink: #12221f;
+      --muted: #67736f;
+      --paper: #f4f1ea;
+      --card: #fffdf8;
+      --lime: #c9f25a;
+      --orange: #ff7a45;
+      --blue: #9fc4ff;
+      --line: rgba(18, 34, 31, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 4%, rgba(201, 242, 90, 0.22), transparent 17rem),
+        var(--paper);
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+    }
+
+    button, input { font: inherit; }
+
+    .shell {
+      width: min(1180px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: var(--lime);
+      font-size: 18px;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .nav-link, .upload-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 10px 12px;
+    }
+
+    .upload-btn {
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+    }
+
+    .hero {
+      min-height: 340px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 34px;
+      align-items: end;
+      padding: 72px 0 44px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--orange);
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(48px, 7vw, 86px);
+      line-height: 0.95;
+      letter-spacing: -5px;
+    }
+
+    h1 em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    .hero-copy {
+      max-width: 390px;
+      justify-self: end;
+      padding-bottom: 8px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 17px;
+    }
+
+    .hero-copy strong { color: var(--ink); }
+
+    .search-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin: 0 0 54px;
+      padding: 8px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--card);
+      box-shadow: 0 12px 30px rgba(18, 34, 31, 0.07);
+    }
+
+    .search-wrap input {
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      padding: 12px 18px;
+      color: var(--ink);
+    }
+
+    .search-wrap button {
+      min-width: 126px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--ink);
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .gallery-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .gallery-head h2 {
+      margin: 0;
+      font-size: 30px;
+      letter-spacing: -1.5px;
+    }
+
+    .gallery-count { color: var(--muted); font-size: 14px; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr 0.65fr;
+      grid-template-rows: 240px 240px;
+      gap: 14px;
+      direction: ltr;
+    }
+
+    .gallery-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #e5e3dc;
+      direction: rtl;
+    }
+
+    .gallery-card:first-child { grid-row: 1 / 3; }
+    .gallery-card:nth-child(4) { grid-column: 2 / 4; }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .placeholder {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.45), transparent),
+        var(--placeholder, var(--blue));
+    }
+
+    .placeholder-inner { transform: rotate(-2deg); }
+    .placeholder-icon {
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: rgba(255,255,255,.55);
+      font-size: 21px;
+    }
+
+    .placeholder strong { display: block; margin-bottom: 4px; }
+    .placeholder span { color: var(--muted); font-size: 12px; }
+
+    .section {
+      margin-top: 90px;
+      padding: 56px 0 70px;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      max-width: 680px;
+      margin: 0;
+      font-size: clamp(38px, 5vw, 62px);
+      line-height: 1;
+      letter-spacing: -3px;
+    }
+
+    .section-label {
+      color: var(--orange);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .topic {
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      padding: 22px;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .topic:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 35px rgba(18,34,31,.08);
+    }
+
+    .topic-number {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--lime);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .topic h3 { margin: 30px 0 8px; font-size: 22px; }
+    .topic p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+    .limits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .limit-card {
+      min-height: 180px;
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .limit-card:first-child { background: var(--lime); }
+    .limit-card:last-child { background: var(--ink); color: white; }
+    .limit-card h3 { margin: 0 0 12px; font-size: 24px; }
+    .limit-card p { margin: 0; line-height: 1.8; opacity: .82; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      padding: 28px 0 38px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    #imageInput { display: none; }
+
+    .search-result {
+      display: none;
+      margin: -34px 0 42px;
+      border-right: 3px solid var(--orange);
+      padding: 10px 16px;
+      color: var(--muted);
+    }
+
+    .search-result.show { display: block; }
+
+    @media (max-width: 800px) {
+      .shell { width: min(100% - 28px, 1180px); }
+      nav { height: 70px; }
+      .nav-link { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 44px; }
+      h1 { font-size: clamp(44px, 16vw, 70px); letter-spacing: -3px; }
+      .hero-copy { justify-self: start; }
+      .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 300px 180px 180px; }
+      .gallery-card:first-child { grid-column: 1 / 3; grid-row: auto; }
+      .gallery-card:nth-child(4) { grid-column: 1 / 3; }
+      .topic-grid { grid-template-columns: 1fr; }
+      .limits { grid-template-columns: 1fr; }
+      .section-head { align-items: start; gap: 20px; }
+      .section-head h2 { letter-spacing: -2px; }
+      .search-wrap button { min-width: 96px; }
+    }
+
+    @media (max-width: 460px) {
+      .brand span:last-child { display: none; }
+      .upload-btn { padding-inline: 14px; }
+      .search-wrap { border-radius: 18px; }
+      .search-wrap button { min-width: 82px; }
+      .gallery { grid-template-columns: 1fr; grid-template-rows: 260px 180px 180px 180px; }
+      .gallery-card:first-child, .gallery-card:nth-child(4) { grid-column: auto; }
+      footer { flex-direction: column; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <div class="brand">
+        <div class="brand-mark">AI</div>
+        <span>مشروع الذكاء الاصطناعي</span>
+      </div>
+      <div class="nav-actions">
+        <button class="nav-link" type="button" data-scroll="gallery">معرض الصور</button>
+        <button class="nav-link" type="button" data-scroll="topics">الموضوعات</button>
+        <button class="upload-btn" type="button" id="uploadButton">إضافة صور</button>
+        <input type="file" id="imageInput" accept="image/*" multiple>
+      </div>
+    </nav>
+
+    <main>
+      <header class="hero">
+        <div>
+          <div class="eyebrow">مشروع بحثي تفاعلي</div>
+          <h1>تقنيات الذكاء <em>والحدود</em></h1>
+        </div>
+        <p class="hero-copy">
+          بحث مبسط يشرح كيف تعمل تقنيات الذكاء الاصطناعي،
+          أين تتفوق، وأين تبدأ <strong>حدود قدراتها.</strong>
+        </p>
+      </header>
+
+      <form class="search-wrap" id="searchForm">
+        <input id="searchInput" type="search" placeholder="ابحث في المشروع: التعلم الآلي، الأخلاقيات، الحدود..." autocomplete="off">
+        <button type="submit">ابحث</button>
+      </form>
+      <div class="search-result" id="searchResult"></div>
+
+      <section id="gallery">
+        <div class="gallery-head">
+          <h2>معرض المشروع</h2>
+          <span class="gallery-count" id="galleryCount">0 / 4 صور</span>
+        </div>
+        <div class="gallery" id="galleryGrid">
+          <article class="gallery-card">
+            <div class="placeholder" style="--placeholder:#bcd2ff">
+              <div class="placeholder-inner"><div class="placeholder-icon">+</div><strong>الصورة الأولى</strong><span>أضف صورة من الأسفل أو استخدم الزر أعلاه</span></div>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <div class="placeholder" style="--placeholder:#c9f25a">
+              <div class="placeholder-inner"><div class="placeholder-icon">+</div><strong>الصورة الثانية</strong><span>مساحة الصورة</span></div>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <div class="placeholder" style="--placeholder:#ffd9c9">
+              <div class="placeholder-inner"><div class="placeholder-icon">+</div><strong>الصورة الثالثة</strong><span>مساحة الصورة</span></div>
+            </div>
+          </article>
+          <article class="gallery-card">
+            <div class="placeholder" style="--placeholder:#ded8ed">
+              <div class="placeholder-inner"><div class="placeholder-icon">+</div><strong>الصورة الرابعة</strong><span>مساحة الصورة</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="topics">
+        <div class="section-head">
+          <h2>ماذا ندرس في هذا المشروع؟</h2>
+          <span class="section-label">محاور البحث / 03</span>
+        </div>
+        <div class="topic-grid">
+          <article class="topic" data-topic="تعلم آلي بيانات نماذج تدريب التعلم العميق">
+            <span class="topic-number">01</span>
+            <div><h3>التعلم الآلي</h3><p>كيف تتعلم النماذج من البيانات وتستنتج أنماطًا جديدة.</p></div>
+          </article>
+          <article class="topic" data-topic="ذكاء توليدي نماذج لغوية كتابة برمجة صور">
+            <span class="topic-number">02</span>
+            <div><h3>الذكاء التوليدي</h3><p>إنتاج النصوص والصور والأكواد بناءً على تعليمات المستخدم.</p></div>
+          </article>
+          <article class="topic" data-topic="أخلاقيات تحيز خصوصية مسؤولية مخاطر">
+            <span class="topic-number">03</span>
+            <div><h3>الأخلاقيات والمخاطر</h3><p>التحيز والخصوصية والمسؤولية وتأثير القرار الآلي على المجتمع.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <h2>بين إمكانات الذكاء وحدوده</h2>
+          <span class="section-label">نتيجة البحث / AI</span>
+        </div>
+        <div class="limits">
+          <article class="limit-card">
+            <h3>ما يستطيع الذكاء الاصطناعي فعله</h3>
+            <p>تحليل كميات ضخمة، اكتشاف أنماط معقدة، دعم الاستدلال، وتوليد حلول وأنماط إبداعية متنوعة.</p>
+          </article>
+          <article class="limit-card">
+            <h3>ما الذي يبقى في حدود الإنسان؟</h3>
+            <p>الوعي الحقيقي، القيم الشخصية، المسؤولية الأخلاقية، الحكم السياقي، وإثبات الحقيقة عبر العالم الواقعي.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>مشروع تقنيات الذكاء الاصطناعي وحدود قدراته</span>
+      <span>بحث وبرمجة تفاعلية — 2026</span>
+    </footer>
+  </div>
+
+  <script>
+    const uploadButton = document.getElementById("uploadButton");
+    const imageInput = document.getElementById("imageInput");
+    const galleryGrid = document.getElementById("galleryGrid");
+    const galleryCount = document.getElementById("galleryCount");
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+    const searchResult = document.getElementById("searchResult");
+
+    uploadButton.addEventListener("click", () => imageInput.click());
+
+    imageInput.addEventListener("change", () => {
+      const cards = [...galleryGrid.querySelectorAll(".gallery-card")];
+      let added = 0;
+
+      [...imageInput.files].slice(0, cards.length).forEach((file, index) => {
+        const reader = new FileReader();
+        reader.onload = event => {
+          cards[index].innerHTML = `<img src="${event.target.result}" alt="${file.name}">`;
+          added++;
+          galleryCount.textContent = `${added} / 4 صور`;
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    document.querySelectorAll("[data-scroll]").forEach(button => {
+      button.addEventListener("click", () => {
+        document.getElementById(button.dataset.scroll).scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const topicItems = [
+      {
+        keywords: ["تعلم آلي", "تعلم", "بيانات", "نماذج", "التعلم العميق"],
+        text: "التعلم الآلي يعتمد على البيانات واكتشاف الأنماط، ولا يعني أن النموذج يفهم العالم أو يملك وعيًا."
+      },
+      {
+        keywords: ["توليدي", "كتابة", "صور", "برمجة", "نماذج لغوية"],
+        text: "الذكاء التوليدي يمكنه إنتاج نصوص وصور وأكواد، لكنه قد يخطئ أو يخترع معلومات متقنة المظهر."
+      },
+      {
+        keywords: ["أخلاقيات", "تحيز", "خصوصية", "مسؤولية", "مخاطر"],
+        text: "التقنيات الناجحة تحتاج رقابة بشرية؛ فالتحيز وتسرب البيانات واتخاذ القرار الآلي من أخطر تحدياتها."
+      }
+    ];
+
+    searchForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const query = searchInput.value.trim();
+      if (!query) {
+        searchResult.classList.remove("show");
+        return;
+      }
+
+      const result = topicItems.find(item =>
+        item.keywords.some(keyword => query.includes(keyword) || keyword.includes(query))
+      );
+
+      searchResult.textContent = result
+        ? `نتيجة البحث: ${result.text}`
+        : "لم نجد محورًا مطابقًا تمامًا. جرّب: التعلم الآلي، الذكاء التوليدي، أو الأخلاقيات.";
+      searchResult.classList.add("show");
+    });
+
+    document.querySelectorAll(".topic").forEach(topic => {
+      topic.addEventListener("click", () => {
+        searchInput.value = topic.querySelector("h3").textContent;
+        searchForm.requestSubmit();
+      });
+    });
+  </script>
+</body>
+</html>

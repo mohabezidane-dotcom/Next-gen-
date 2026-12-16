@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="مشروع تكنولوجيا الصف الثاني الثانوي: الذكاء الاصطناعي، قدراته وحدوده واستخداماته المسؤولة">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237187ff'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='29' font-weight='700' fill='%2307111d'%3EAI%3C/text%3E%3C/svg%3E">
-  <title>AI MOON | رحلة الذكاء الاصطناعي</title>
+  <title>AL MOND | رحلة الذكاء الاصطناعي</title>
   <style>
     :root {
       --bg: #070b14;
@@ -46,11 +46,11 @@
       min-height: 100vh;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 13% 18%, rgba(183,140,255,.20), transparent 18rem),
-        radial-gradient(circle at 78% 12%, rgba(102,227,255,.16), transparent 22rem),
-        radial-gradient(circle at 64% 72%, rgba(113,135,255,.12), transparent 30rem),
-        radial-gradient(circle at 50% 50%, rgba(30,50,94,.20), transparent 48rem),
-        linear-gradient(145deg, #050713 0%, #091125 48%, #0d1022 100%);
+        radial-gradient(ellipse at 12% 8%, rgba(143,84,255,.24), transparent 30rem),
+        radial-gradient(ellipse at 88% 18%, rgba(31,205,232,.18), transparent 26rem),
+        radial-gradient(ellipse at 74% 78%, rgba(255,111,190,.12), transparent 32rem),
+        radial-gradient(ellipse at 28% 58%, rgba(50,96,205,.13), transparent 36rem),
+        linear-gradient(145deg, #050713 0%, #091125 48%, #100d25 100%);
       color: var(--text);
       font-family: "Segoe UI", Tahoma, Arial, sans-serif;
       transition: background .35s, color .35s;
@@ -62,12 +62,13 @@
       z-index: -2;
       pointer-events: none;
       background-image:
-        radial-gradient(circle, rgba(255,255,255,.85) 0 1px, transparent 1.5px),
-        radial-gradient(circle, rgba(102,227,255,.55) 0 1px, transparent 1.5px);
-      background-size: 76px 76px, 113px 113px;
-      background-position: 18px 24px, 52px 61px;
-      opacity: .26;
-      mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.72) 70%, transparent 100%);
+        radial-gradient(circle, rgba(255,255,255,.95) 0 1px, transparent 1.7px),
+        radial-gradient(circle, rgba(102,227,255,.8) 0 1px, transparent 1.8px),
+        radial-gradient(circle, rgba(183,140,255,.7) 0 1.5px, transparent 2px);
+      background-size: 83px 83px, 137px 137px, 211px 211px;
+      background-position: 18px 24px, 52px 61px, 92px 14px;
+      opacity: .42;
+      mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.86) 78%, transparent 100%);
     }
     body.light {
       background:
@@ -135,6 +136,9 @@
         linear-gradient(145deg, rgba(113,135,255,.14), rgba(16,24,42,.72));
       box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden;
     }
+    .brain-card { isolation: isolate; }
+    .brain-card:before, .brain-card:after { z-index: -1; }
+    .brain-card { background-color: #0c1024; }
     .brain-card:after {
       content:"";
       position:absolute;
@@ -166,8 +170,8 @@
       animation: float 5s ease-in-out infinite;
     }
     @keyframes float { 50% { transform: translateY(-12px) scale(1.02); } }
-    .orbit { position:absolute; z-index:3; inset: 66px 38px; border:1px solid var(--line); border-radius:50%; transform:rotate(-20deg); }
-    .orbit:after { content:""; position:absolute; width:10px;height:10px;border-radius:50%;background:var(--cyan);right:-5px;top:50%;box-shadow:0 0 18px var(--cyan); }
+    .orbit { position:absolute; z-index:3; inset: 66px 38px; border:1px solid rgba(188,196,255,.28); border-radius:50%; transform:rotate(-20deg); box-shadow:0 0 34px rgba(113,135,255,.12); }
+    .orbit:after { content:""; position:absolute; width:13px;height:13px;border-radius:50%;background:linear-gradient(135deg,#fff,var(--cyan));right:-6px;top:50%;box-shadow:0 0 24px var(--cyan); }
     .brain-facts { position:absolute; z-index:4; inset:18px; pointer-events:none; }
     .brain-facts span {
       position:absolute; padding:8px 10px; border:1px solid var(--line); border-radius:10px;
@@ -185,11 +189,19 @@
       padding:24px; box-shadow:var(--shadow); backdrop-filter:blur(12px);
       transition:.25s;
     }
-    .card:hover { transform:translateY(-7px); border-color:rgba(102,227,255,.38); }
+    .card:hover, .card.expanded { transform:translateY(-7px); border-color:rgba(102,227,255,.48); box-shadow:0 28px 80px rgba(33,91,180,.2); }
     .card-icon { width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:var(--line);margin-bottom:18px; }
     .card h3 { margin:0 0 10px;font-size:20px }.card p { margin:0;color:var(--muted);line-height:1.75;font-size:14px }
+    .card-toggle { margin-top:18px;padding:8px 0;border:0;background:transparent;color:var(--cyan);font:inherit;font-weight:800;cursor:pointer }
+    .card-toggle span { display:inline-block; transition:transform .25s }
+    .card.expanded .card-toggle span { transform:rotate(45deg) }
+    .card-extra { margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(102,227,255,.06);color:var(--muted);font-size:13px;line-height:1.8;animation:detailReveal .3s ease both }
+    .step-insight { display:flex;align-items:center;gap:14px;margin-top:14px;padding:17px 20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(110deg,rgba(113,135,255,.12),var(--card));color:var(--muted);line-height:1.8;animation:detailReveal .3s ease both }
+    .step-insight strong { color:var(--cyan);white-space:nowrap }
+    @keyframes detailReveal { from { opacity:0;transform:translateY(8px) } to { opacity:1;transform:translateY(0) } }
     .timeline { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
     .step { position:relative;border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--card);cursor:pointer;transition:.25s }
+    .step:hover,.step.active { transform:translateY(-4px); }
     .step.active { border-color:var(--cyan); background:linear-gradient(145deg, rgba(102,227,255,.10), var(--card)); }
     .step-num { color:var(--cyan);font-size:12px;font-weight:900 }.step h3{font-size:17px;margin:10px 0 8px}.step p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
     .workbench { display:grid;grid-template-columns:.9fr 1.1fr;gap:16px }
@@ -216,7 +228,7 @@
     footer { padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center }
     .reveal { opacity:0;transform:translateY(22px);transition:.7s ease }.reveal.visible{opacity:1;transform:none}
     @media(max-width:900px){.nav-links{display:none}.hero-grid,.workbench{grid-template-columns:1fr}.hero{padding-top:130px}.hero-grid{gap:20px}.brain-card{min-height:340px}.cards{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.sources{grid-template-columns:1fr}}
-    @media(max-width:600px){.container,.nav{width:min(100% - 24px,1180px)}.nav{height:62px}.brand small{display:none}.hero{min-height:auto}.hero h1{font-size:48px;letter-spacing:-2px}.hero p{font-size:16px}.hero-actions{flex-wrap:wrap}.brain-card{min-height:300px}.cards,.timeline,.compare,.answers{grid-template-columns:1fr}.progress{width:110px}h2{font-size:38px}section{padding:58px 0}}
+    @media(max-width:600px){.container,.nav{width:min(100% - 24px,1180px)}.nav{height:62px}.brand small{display:none}.hero{min-height:auto}.hero h1{font-size:48px;letter-spacing:-2px}.hero p{font-size:16px}.hero-actions{flex-wrap:wrap}.brain-card{min-height:300px}.cards,.timeline,.compare,.answers{grid-template-columns:1fr}.progress{width:110px}h2{font-size:38px}section{padding:58px 0}.step-insight{align-items:flex-start;flex-direction:column;gap:4px}}
   </style>
 </head>
 <body>
@@ -224,7 +236,7 @@
   <nav class="nav">
     <a class="brand" href="#top" aria-label="العودة إلى البداية">
       <span class="brand-mark">AI</span>
-      <span>AI MOON<small>STUDENT RESEARCH</small></span>
+      <span>AL MOND<small>STUDENT RESEARCH</small></span>
     </a>
     <div class="nav-links">
       <a href="#concept">المفهوم</a><a href="#uses">الاستخدامات</a><a href="#limits">الحدود</a><a href="#sources">المصادر</a>
@@ -255,9 +267,9 @@
       <div class="container">
         <div class="section-head reveal"><div><span class="kicker">01 / الفكرة الأساسية</span><h2>ما المقصود بالذكاء الاصطناعي؟</h2></div><p>وفق تعريف اليونسكو، يهدف الذكاء الاصطناعي إلى إنشاء أنظمة قادرة على القيام بمهام ترتبط عادةً بالذكاء البشري، مثل التعلم والاستدلال واتخاذ القرار.</p></div>
         <div class="cards">
-          <article class="card reveal"><div class="card-icon">◫</div><h3>التعلم من البيانات</h3><p>تحلل النماذج أنماطًا في أمثلة كثيرة، ثم تستعمل تلك الأنماط لتقدير ناتج جديد لم تشاهده من قبل بالضرورة.</p></article>
-          <article class="card reveal"><div class="card-icon">⌁</div><h3>التعرف على الأنماط</h3><p>يمكن للنظام تمييز صورة أو صوت أو كلمة متكررة، لكن ذلك لا يعني أنه يفهم معنى المحتوى كإنسان.</p></article>
-          <article class="card reveal"><div class="card-icon">◎</div><h3>اتخاذ تنبؤات</h3><p>النموذج ينتج احتمالات أو تصنيفات أو إجابات؛ القرار النهائي وتبعاته يجب أن يبقى محل مسؤولية بشرية وقرار مناسب للسياق.</p></article>
+          <article class="card reveal"><div class="card-icon">◫</div><h3>التعلم من البيانات</h3><p>تحلل النماذج أنماطًا في أمثلة كثيرة، ثم تستعمل تلك الأنماط لتقدير ناتج جديد لم تشاهده من قبل بالضرورة.</p><button class="card-toggle" type="button" aria-expanded="false">اكتشف المزيد <span>＋</span></button><div class="card-extra" hidden>مثال: يتعلم مرشح البريد من الرسائل التي صُنفت سابقًا، ثم يقدّر إن كانت الرسالة الجديدة مزعجة.</div></article>
+          <article class="card reveal"><div class="card-icon">⌁</div><h3>التعرف على الأنماط</h3><p>يمكن للنظام تمييز صورة أو صوت أو كلمة متكررة، لكن ذلك لا يعني أنه يفهم معنى المحتوى كإنسان.</p><button class="card-toggle" type="button" aria-expanded="false">اكتشف المزيد <span>＋</span></button><div class="card-extra" hidden>مثال: قد يميّز التطبيق صور القطط بعد رؤية أمثلة كثيرة، لكنه لا يعرف تجربة امتلاك قطة كما يعرفها الإنسان.</div></article>
+          <article class="card reveal"><div class="card-icon">◎</div><h3>اتخاذ تنبؤات</h3><p>النموذج ينتج احتمالات أو تصنيفات أو إجابات؛ القرار النهائي وتبعاته يجب أن يبقى محل مسؤولية بشرية وقرار مناسب للسياق.</p><button class="card-toggle" type="button" aria-expanded="false">اكتشف المزيد <span>＋</span></button><div class="card-extra" hidden>مثال: قد يقترح النظام كتابًا يناسب اهتماماتك، لكنك أنت من يقرر هل هذا الاقتراح مناسب.</div></article>
         </div>
       </div>
     </section>
@@ -271,6 +283,7 @@
           <article class="step" data-step="3"><span class="step-num">03</span><h3>التدريب والاختبار</h3><p>يضبط النموذج أنماطه، ثم يقاس أداؤه ببيانات جديدة.</p></article>
           <article class="step" data-step="4"><span class="step-num">04</span><h3>التنبؤ والتحسين</h3><p>يُستخدم النموذج ويُراقب كي لا تتدهور نتائجه.</p></article>
         </div>
+        <div class="step-insight" id="stepInsight" aria-live="polite"><strong>لماذا تهم هذه الخطوة؟</strong><span>البيانات الجيدة تمثل المهمة بوضوح وتساعد على بناء نتائج أكثر فائدة.</span></div>
       </div>
     </section>
 
@@ -323,16 +336,17 @@
       </div>
     </section>
   </main>
-  <footer><div class="container">مشروع توعوي — الصف الثاني الثانوي · يمكن استخدامه في عرض الصف ومحفظة الطالب</div></footer>
+  <footer><div class="container">مشروع توعوي — الصف الثاني الثانوي · يمكن استخدامه في عرض الصف ومحفظة الطالب<br><strong dir="ltr">Designed by Mohab</strong></div></footer>
 
   <script>
     const themeBtn = document.getElementById('themeBtn');
     themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('light');
       themeBtn.textContent = document.body.classList.contains('light') ? '☾' : '☀';
-      localStorage.setItem('ai-moon-theme', document.body.classList.contains('light') ? 'light' : 'dark');
+      localStorage.setItem('al-mond-theme', document.body.classList.contains('light') ? 'light' : 'dark');
     });
-    if (localStorage.getItem('ai-moon-theme') === 'light') { document.body.classList.add('light'); themeBtn.textContent = '☾'; }
+    const savedTheme=localStorage.getItem('al-mond-theme')||localStorage.getItem('ai-moon-theme');
+    if (savedTheme === 'light') { document.body.classList.add('light'); themeBtn.textContent = '☾'; }
 
     const canvas = document.getElementById('network');
     const ctx = canvas.getContext('2d');
@@ -357,8 +371,22 @@
     document.querySelectorAll('.accordion-item').forEach(item=>{
       item.querySelector('.accordion-head').addEventListener('click',()=>item.classList.toggle('open'));
     });
+    document.querySelectorAll('.card-toggle').forEach(button=>button.addEventListener('click',()=>{
+      const card=button.closest('.card'),detail=card.querySelector('.card-extra'),expanded=button.getAttribute('aria-expanded')==='true';
+      button.setAttribute('aria-expanded',String(!expanded));detail.hidden=expanded;card.classList.toggle('expanded',!expanded);
+      button.firstChild.textContent=expanded?'اكتشف المزيد ':'إخفاء التفاصيل ';
+    }));
+    const stepInsights=[
+      'البيانات الجيدة تمثل المهمة بوضوح وتساعد على بناء نتائج أكثر فائدة.',
+      'تنظيف البيانات يقلل الأخطاء التي قد يتعلمها النظام أو يكررها.',
+      'الاختبار على أمثلة جديدة يكشف إن كان النموذج قد تعلّم فعلًا أم حفظ الأمثلة.',
+      'مراقبة الأداء بعد الإطلاق تساعد على اكتشاف التغيرات وتصحيح النتائج.'
+    ];
+    const stepInsight=document.getElementById('stepInsight');
     document.querySelectorAll('.step').forEach(step=>step.addEventListener('click',()=>{
       document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));step.classList.add('active');
+      const insight=stepInsights[Number(step.dataset.step)-1];
+      stepInsight.innerHTML='<strong>لماذا تهم هذه الخطوة؟</strong><span>'+insight+'</span>';
     }));
 
     const questions=[

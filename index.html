@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="مشروع تكنولوجيا الصف الثاني الثانوي: الذكاء الاصطناعي، قدراته وحدوده واستخداماته المسؤولة">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237187ff'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-size='29' font-weight='700' fill='%2307111d'%3EAI%3C/text%3E%3C/svg%3E">
-  <title>AL MOND | رحلة الذكاء الاصطناعي</title>
+  <title>رحلة الذكاء الاصطناعي</title>
   <style>
     :root {
       --bg: #070b14;
@@ -221,13 +221,25 @@
     .source { display:flex;gap:13px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);text-decoration:none;color:var(--text);transition:.2s }
     .source:hover{transform:translateY(-3px);border-color:var(--cyan)}.source b{display:block;margin-bottom:5px}.source small{color:var(--muted);line-height:1.6}
     .source-icon{min-width:38px;height:38px;border-radius:11px;background:var(--line);display:grid;place-items:center}
+    .research-grid { display:grid;grid-template-columns:1fr;gap:16px }
+    .research-card { border:1px solid var(--line);border-radius:24px;background:var(--card);padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(12px) }
+    .research-card-head { display:flex;align-items:flex-start;gap:14px;margin-bottom:16px }
+    .research-number { min-width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#07111d;font-weight:900 }
+    .research-card h3 { margin:4px 0 8px;font-size:21px;line-height:1.45 }
+    .research-answer { color:var(--muted);line-height:1.9;margin:0 0 16px }
+    .research-points { display:grid;grid-template-columns:repeat(3,1fr);gap:10px }
+    .research-point { border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(102,227,255,.05) }
+    .research-point b { display:block;color:var(--cyan);margin-bottom:6px }
+    .research-point span { color:var(--muted);font-size:14px;line-height:1.75 }
+    .research-card .source { margin-top:12px;padding:12px;background:rgba(113,135,255,.07) }
+    .research-card .source small { max-width:900px }
     .quiz { border:1px solid var(--line);border-radius:26px;background:var(--card);padding:26px;box-shadow:var(--shadow) }
     .quiz-top{display:flex;justify-content:space-between;align-items:center}.progress{width:180px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}.progress div{height:100%;width:20%;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:.3s}
     .question{font-size:22px;margin:24px 0 16px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}.answer{border:1px solid var(--line);border-radius:14px;background:transparent;color:var(--text);padding:14px;text-align:right;font-family:inherit;cursor:pointer;transition:.2s}.answer:hover{border-color:var(--cyan);transform:translateY(-2px)}.answer.correct{border-color:var(--green);background:rgba(86,217,181,.12)}.answer.wrong{border-color:var(--danger);background:rgba(255,122,144,.10)}
     .quiz-feedback{min-height:24px;color:var(--muted);margin-top:14px}
     footer { padding:30px 0 50px;color:var(--muted);font-size:13px;text-align:center }
     .reveal { opacity:0;transform:translateY(22px);transition:.7s ease }.reveal.visible{opacity:1;transform:none}
-    @media(max-width:900px){.nav-links{display:none}.hero-grid,.workbench{grid-template-columns:1fr}.hero{padding-top:130px}.hero-grid{gap:20px}.brain-card{min-height:340px}.cards{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.sources{grid-template-columns:1fr}}
+    @media(max-width:900px){.nav-links{display:none}.hero-grid,.workbench{grid-template-columns:1fr}.hero{padding-top:130px}.hero-grid{gap:20px}.brain-card{min-height:340px}.cards{grid-template-columns:1fr 1fr}.timeline{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.sources,.research-points{grid-template-columns:1fr}}
     @media(max-width:600px){.container,.nav{width:min(100% - 24px,1180px)}.nav{height:62px}.brand small{display:none}.hero{min-height:auto}.hero h1{font-size:48px;letter-spacing:-2px}.hero p{font-size:16px}.hero-actions{flex-wrap:wrap}.brain-card{min-height:300px}.cards,.timeline,.compare,.answers{grid-template-columns:1fr}.progress{width:110px}h2{font-size:38px}section{padding:58px 0}.step-insight{align-items:flex-start;flex-direction:column;gap:4px}}
   </style>
 </head>
@@ -236,10 +248,10 @@
   <nav class="nav">
     <a class="brand" href="#top" aria-label="العودة إلى البداية">
       <span class="brand-mark">AI</span>
-      <span>AL MOND<small>STUDENT RESEARCH</small></span>
+      <span>رحلة الذكاء<small>موقع توعوي</small></span>
     </a>
     <div class="nav-links">
-      <a href="#concept">المفهوم</a><a href="#uses">الاستخدامات</a><a href="#limits">الحدود</a><a href="#sources">المصادر</a>
+      <a href="#concept">المفهوم</a><a href="#research">أسئلة البحث</a><a href="#uses">الاستخدامات</a><a href="#limits">الحدود</a><a href="#sources">المصادر</a>
     </div>
     <button class="icon-btn" id="themeBtn" title="تبديل الوضع" aria-label="تبديل الوضع">☀</button>
   </nav>
@@ -248,7 +260,7 @@
     <header class="hero">
       <div class="container hero-grid">
         <div class="reveal">
-          <div class="eyebrow"><i></i> مشروع تكنولوجيا المعلومات — الصف الثاني الثانوي</div>
+          <div class="eyebrow"><i></i> رحلة بحثية في الذكاء الاصطناعي</div>
           <h1>فهم <span class="gradient-text">الذكاء</span><br>الاصطناعي</h1>
           <p>رحلة تفاعلية تشرح ما الذي يتعلمه الذكاء الاصطناعي، وكيف يعمل، أين نستخدمه، وما الذي لا يزال يحرمنا من الدعوة إلى الثقة العمياء فيه.</p>
           <div class="hero-actions">
@@ -262,6 +274,71 @@
         </div>
       </div>
     </header>
+
+    <section id="research">
+      <div class="container">
+        <div class="section-head reveal">
+          <div><span class="kicker">00 / أسئلة الاستقصاء</span><h2>بحث مبسّط وشرح متعمق</h2></div>
+          <p>نجيب عن أسئلة الوحدة مع توضيح الفكرة وأمثلة واقعية ومصدر موثوق لكل إجابة.</p>
+        </div>
+        <div class="research-grid">
+          <article class="research-card reveal">
+            <div class="research-card-head"><div class="research-number">01</div><h3>كيف تعمل البرمجة التقليدية على حل قواعد تصنيف الرسائل المزعجة؟</h3></div>
+            <p class="research-answer">في البرمجة التقليدية، يكتب المبرمج قواعد صريحة. مثالًا، النظام يبحث عن كلمات مثل «ربح سريع» أو روابط كثيرة، وإذا تحققت الشروط يصنف البريد مزعجًا. لكن اللغة تتغير، والمرسلون يجرّبون طرقًا جديدة، لذلك يصبح الحفاظ على القواعد صعبًا ويزداد احتمال تصنيف رسالة عادية بالمخطأ أو عدم كشف رسالة مزعجة جديدة.</p>
+            <div class="research-points">
+              <div class="research-point"><b>الفكرة</b><span>قاعدة ثابتة يأمر فيها المبرمج الحاسوب: إذا حدث شرط معين نفذ أمرًا معينًا.</span></div>
+              <div class="research-point"><b>مثال بسيط</b><span>إذا وُجدت 3 روابط في الرسالة وكانت مرسلًا غير معروف، أرسلها إلى مجلد البريد المزعج.</span></div>
+              <div class="research-point"><b>حدها</b><span>لا تتجاوز المعرفة المكتوبة مسبقًا، وتحتاج تحديثًا مستمرًا لقواعدها.</span></div>
+            </div>
+            <a class="source" href="https://www.ibm.com/topics/artificial-intelligence" target="_blank" rel="noreferrer"><span class="source-icon">IBM</span><span><b>IBM — الفرق بين البرمجة والأنظمة الذكية</b><small>مرجع يشرح أن الذكاء الاصطناعي يمكنه التعلم من البيانات بدل الاعتماد فقط على قواعد مكتوبة يدويًا.</small></span></a>
+          </article>
+
+          <article class="research-card reveal">
+            <div class="research-card-head"><div class="research-number">02</div><h3>ما دور البرمجة في بناء نماذج التعلم الآلي وتدريبها واختبارها في التعلم الموجَّه بالإشراف؟</h3></div>
+            <p class="research-answer">يقسم الباحثون مجموعة الرسائل إلى أمثلة مصنفة: مزعجة وغير مزعجة. يستخدم التدريب جزءًا منها لتعلّم وزن علامات اللغة والمرسل والروابط. ثم يُختبر النموذج على أمثلة لم يرها أثناء التدريب لقياس قدرته على التعميم، ويُجري التحسين والتشغيل المراقب. لا معنى للاختبار على بيانات التدريب وحدها، لأنها قد تكون محفوظة دون فهم حقيقي.</p>
+            <div class="research-points">
+              <div class="research-point"><b>جمع البيانات</b><span>أمثلة عديدة تصف الرسائل والزوارق أو النماذج، مع تصنيف واضح من الإنسان.</span></div>
+              <div class="research-point"><b>التدريب والاختبار</b><span>يتعلم النموذج الأنماط من بيانات التدريب ويقيس دقته ببيانات لم يستخدمها سابقًا.</span></div>
+              <div class="research-point"><b>الإشراف الخاطئ</b><span>إذا كانت البيانات الخاطئة أو غير ممثلة، ستنتج النتائج تحيزًا أو أداءً ضعيفًا؛ يلزم المراجعة المستمرة.</span></div>
+            </div>
+            <a class="source" href="https://cloud.google.com/discovery-engine/docs/machine-learning-fundamentals" target="_blank" rel="noreferrer"><span class="source-icon">GC</span><span><b>Google Cloud — أساسيات التعلم الآلي</b><small>يشرح دورة البيانات والتدريب والتقييم بوضوح، ويوضح أهمية بيانات الاختبار الجديدة.</small></span></a>
+          </article>
+
+          <article class="research-card reveal">
+            <div class="research-card-head"><div class="research-number">03</div><h3>قارن البرمجة التقليدية والتعلم الآلي في التعامل مع البيانات والطريقة المسموح بها للتحديث؟</h3></div>
+            <p class="research-answer">البرمجة التقليدية تبدأ بقاعدة يحددها الإنسان، بينما يبدأ التعلم الآلي ببيانات وأمثلة ويتعلم نمطًا داخلها. مع البيانات الضخمة، قد تكون قاعدة واحدة غير كافية لأنه لا يمكن للإنسان سرد ملايين العلاقات يدويًا. لذلك تستخدم آلية التعلم الآلي لمعالجة ملايين المتغيرات، لكنها لا تصبح «مفكرة» أو دقيقة دائمًا؛ يلزم تنظيف البيانات واختبارها ومراقبة الغرض والأداء.</p>
+            <div class="research-points">
+              <div class="research-point"><b>تقليديًا</b><span>المبرمج يكتب الشروط ويحدثها عند ظهور حالة جديدة.</span></div>
+              <div class="research-point"><b>تعلم الآلة</b><span>النموذج يكتشف أنماطًا ويضبط معاملاته بناءً على الأمثلة.</span></div>
+              <div class="research-point"><b>البيانات الضخمة</b><span>تفيد إذا كانت متنوعة وذات جودة؛ الحجم وحده لا يضمن صحة الاستنتاجات.</span></div>
+            </div>
+            <a class="source" href="https://www.ibm.com/think/topics/machine-learning" target="_blank" rel="noreferrer"><span class="source-icon">IBM</span><span><b>IBM — شرح التعلم الآلي والبيانات</b><small>مقارنة عملية بين النماذج التقليدية والتعلم من الأمثلة، مع أنواع التعلم واستخداماته.</small></span></a>
+          </article>
+
+          <article class="research-card reveal">
+            <div class="research-card-head"><div class="research-number">04</div><h3>كيف يختلف التعلم العميق عن التعلم الآلي التقليدي في الشبكات العصبية والتعلم المتجلي؟</h3></div>
+            <p class="research-answer">التعلم الآلي التقليدي قد يحتاج إلى مهندس يحدد الخصائص المهمة مثل طول الكلمة أو عدد الروابط. أما التعلم العميق فيستخدم شبكات عصبية متعددة الطبقات تتعلم تمثيلات معقدة مباشرة من الصور والنصوص والصوت، فتكتشف ميزات بسيطة في الطبقات الأولى وميزات أكثر تعقيدًا في الطبقات الأعلى. لكنه يحتاج عادةً بيانات أكبر وقدرة حوسبة أعلى، والنتائج قد تكون أصعب في تفسيرها.</p>
+            <div class="research-points">
+              <div class="research-point"><b>التعلم الآلي التقليدي</b><span>يعتمد غالبًا على خصائص يحددها الإنسان ويستخدم نماذج مثل الأشجار والانحدار.</span></div>
+              <div class="research-point"><b>التعلم العميق</b><span>شبكات عصبية عميقة تستخرج ميزات من خلال طبقات متعددة.</span></div>
+              <div class="research-point"><b>قيد مهم</b><span>الأداء لا يعني الشفافية؛ يلزم تفسير المخرجات واختبار الأخطاء والتحيز.</span></div>
+            </div>
+            <a class="source" href="https://www.ibm.com/think/topics/deep-learning" target="_blank" rel="noreferrer"><span class="source-icon">IBM</span><span><b>IBM — التعلم العميق والشبكات العصبية</b><small>شرح يوضح الطبقات وبناء الخصائص واستخداماته في الصورة والصوت والنص.</small></span></a>
+          </article>
+
+          <article class="research-card reveal">
+            <div class="research-card-head"><div class="research-number">05</div><h3>كيف يؤثر الذكاء الاصطناعي التوليدي (GenAI) في عصر الذكاء الاصطناعي وتوليد الهلوسة؟</h3></div>
+            <p class="research-answer">الذكاء الاصطناعي التوليدي هو نماذج تتعلم أنماطًا في بيانات كبيرة ويمكنها إنشاء نصوص أو صور أو أصوات أو أكواد جديدة، لكنها لا «تراجع الحقيقة» كما يفعل الإنسان بالضرورة. قد تنتج هَلوسة: معلومات تبدو مقنعة لكنها غير صحيحة أو غير مدعومة. لذلك نستخدمه كمساعد للمقترحات والصياغة والإبداع، ونبقي الإنسان مسؤولًا عن التحقق والإسناد واتخاذ القرار.</p>
+            <div class="research-points">
+              <div class="research-point"><b>ما يستطيع فعله</b><span>تلخيص، ترجمة، برمجة مساعدة، كتابة مسودة، وتوليد أفكار بصرية ونصية.</span></div>
+              <div class="research-point"><b>الهلوسة</b><span>مخرج مقنع بأسلوبه قد يحتوي معلومة مختلقة أو مصدرًا غير موجود.</span></div>
+              <div class="research-point"><b>الاستخدام المسؤول</b><span>تحقق من المصادر، واحجب البيانات الحساسة، ولا تستخدمه بديلًا عن حكم خبير متخصص.</span></div>
+            </div>
+            <a class="source" href="https://unesdoc.unesco.org/ark:/48223/pf0000380608" target="_blank" rel="noreferrer"><span class="source-icon">UN</span><span><b>اليونسكو — أخلاقيات الذكاء الاصطناعي التوليدي</b><small>مرجع دولي للشفافية والخصوصية والعدالة والمسؤولية البشرية عند استخدام الأنظمة الذكية.</small></span></a>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section id="concept">
       <div class="container">
@@ -321,7 +398,7 @@
           <a class="source" href="https://www.ibm.com/topics/artificial-intelligence" target="_blank" rel="noreferrer"><span class="source-icon">IBM</span><span><b>IBM — نظرة عامة على الذكاء الاصطناعي</b><small>شرح مفاهيم التعلم الآلي والشبكات العصبية ومجالات الاستخدام.</small></span></a>
           <a class="source" href="https://ai100.stanford.edu/2021-report" target="_blank" rel="noreferrer"><span class="source-icon">ST</span><span><b>Stanford AI100 — تقرير مستقبل الذكاء الاصطناعي</b><small>تحليل الاتجاهات والتحديات والأثر الاجتماعي؛ مرجع أكاديمي مناسب للتوسع والاستشهاد.</small></span></a>
           <a class="source" href="https://www.iso.org/standard/81230.html" target="_blank" rel="noreferrer"><span class="source-icon">ISO</span><span><b>ISO/IEC 42001 — إدارة أنظمة الذكاء الاصطناعي</b><small>معيار دولي لنظام إدارة المخاطر والمسؤولية، مناسب لشرح الضبط المؤسسي.</small></span></a>
-          <a class="source" href="https://education.gov.eg/" target="_blank" rel="noreferrer"><span class="source-icon">EG</span><span><b>وزارة التربية والتعليم المصرية</b><small>لإضافة مرجع المنهج المصري المحدث والخريطة التكنولوجية المعتمدة لعام الطالب.</small></span></a>
+          <a class="source" href="https://education.gov.eg/" target="_blank" rel="noreferrer"><span class="source-icon">EG</span><span><b>وزارة التربية والتعليم المصرية</b><small>مرجع رسمي للتأكد من الربط الصحيح للمحتوى بالمنهج المصري المحدث.</small></span></a>
           <a class="source" href="https://www.un.org/en/digital-cooperation/ai" target="_blank" rel="noreferrer"><span class="source-icon">UN</span><span><b>الأمم المتحدة — الذكاء الاصطناعي والتعاون الرقمي</b><small>نبذة عن الحوكمة والأثر الدولي وبناء الثقة في الأنظمة الذكية.</small></span></a>
         </div>
       </div>
@@ -336,7 +413,7 @@
       </div>
     </section>
   </main>
-  <footer><div class="container">مشروع توعوي — الصف الثاني الثانوي · يمكن استخدامه في عرض الصف ومحفظة الطالب<br><strong dir="ltr">Designed by Mohab</strong></div></footer>
+  <footer><div class="container"><strong>مصمم بواسطة مهاب</strong></div></footer>
 
   <script>
     const themeBtn = document.getElementById('themeBtn');
